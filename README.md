@@ -10,7 +10,7 @@ The original tarot design and Week 1–5 entries remain in the static HTML. A sh
 2. The **Your writing desk** bar offers **New post** and **Posts & drafts** on every page.
 3. Choose a collection, write and format the post, and use **Add image** for JPG, PNG, WebP or GIF files up to 6 MB. Add an image description for accessibility.
 4. **Save draft** stores a new post privately in Supabase. **Publish post** makes it visible on Notes and in its selected collection. Published new posts can return to drafts from the editor. Existing static portfolio entries use **Update post**, since their original text is already public in the HTML.
-5. On Journal, Reflections and Projects, **Edit this entry** opens existing content in the same editor. Evidence images and charts are retained.
+5. Journal, Reflections and Projects are collection indexes. Open an entry, then choose **Edit this entry** on its individual reading page. Evidence images and charts are retained.
 6. Comments appear under each published entry. The author can hide and restore comments. Readers can like/unlike and leave comments without an email account; Supabase assigns a guest session to their browser.
 
 Unsubmitted writing is recovered on the same device. The editor labels these copies as local drafts; they are not shared between devices. Explicitly saved drafts are stored in the database. Clearing browser storage resets a visitor’s guest identity and local writing recovery.
@@ -36,3 +36,13 @@ Serve the repository, for example with `python3 -m http.server 8771 --bind 127.0
 - `?editor-preview=1` is a localhost-only layout preview. It never creates a database client or publishes data.
 
 The dependency versions and original license notices are in `vendor/`. All application copy is English.
+
+## Article navigation
+
+Each original portfolio entry now has its own static HTML page, such as `journal-week-2.html`. Collection pages contain summaries and direct reading links. Existing incoming links such as `journal.html#week-2` and `blog.html?post=journal-week-2` redirect to the individual entry.
+
+The site header and article chooser remain available while reading. The chooser and previous/next links navigate to separate pages. New Supabase posts use the same reading navigation, and retain their existing `blog.html?post=...` URLs. All existing database IDs, likes and comments remain attached to their original entries; no database migration is needed.
+
+`content/legacy-entries.json` preserves the original fallback article bodies and evidence. Run `python3 scripts/build-reading-pages.py` to rebuild the 11 static reading pages and three collection indexes. Live author edits continue to override the fallback through Supabase. The old `scripts/integrate-blog.py` is the initial scaffold only and will refuse to overwrite an established reading layout.
+
+`python3 tests/reading_pages.py` checks complete article preservation, one full entry per page, and the collection/previous/next routes.

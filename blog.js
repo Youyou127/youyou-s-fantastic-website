@@ -4,6 +4,14 @@
   const config = window.YOUYOU_BLOG || {};
   const labels = {journal:'Journal',reflections:'Reflections',projects:'Projects',notes:'Notes'};
   const page = document.body.dataset.blogSection || '';
+  const collectionPages={journal:'journal.html',reflections:'reflections.html',projects:'work.html',notes:'blog.html'};
+  const collectionBack={journal:'All journal entries',reflections:'All reflections',projects:'All projects',notes:'All notes'};
+  const oldWeek=/^#(week-[1-5])(?:&edit)?$/.exec(location.hash);
+  if(oldWeek && ['journal','reflections'].includes(page) && !document.body.classList.contains('reading-page')){
+    const next=new URL(`${page}-${oldWeek[1]}.html`,location.href);next.search=location.search;
+    if(location.hash.endsWith('&edit'))next.searchParams.set('edit',`${page}-${oldWeek[1]}`);
+    location.replace(next.href);return;
+  }
   const preview = ['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('editor-preview');
   const configured = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(config.url || '') && !!config.publishableKey;
   let db, user=null, owner=false, guestRequest, activeEditor, toastTimer, saveTimer;
@@ -84,6 +92,11 @@
   const tools=el('div',{class:'blog-owner-actions'});
   tools.append(button('New post',()=>openEditor(), 'blog-button primary'),button('Posts & drafts',openManager,'blog-link-button'));
   ownerBar.append(tools);document.body.prepend(ownerBar);
+  const sizeObserver=new ResizeObserver(()=>{
+    document.documentElement.style.setProperty('--author-bar-size',`${ownerBar.hidden?0:ownerBar.getBoundingClientRect().height}px`);
+    document.documentElement.style.setProperty('--site-header-size',`${topbar?.getBoundingClientRect().height||78}px`);
+  });
+  sizeObserver.observe(ownerBar);if(topbar)sizeObserver.observe(topbar);
   function showOwnerTools() {
     ownerBar.hidden=!owner;accountButton.textContent=owner?'Sign out':'Owner sign in';
     document.querySelectorAll('[data-owner-only]').forEach(n=>n.hidden=!owner);
@@ -192,9 +205,11 @@
     if(post.status!=='published'&&!owner){target.article.hidden=true;return;}
     target.article.hidden=false;
     if(post.body_html!==null){
-      target.prose.replaceChildren(el('h2',{},post.title));
+      const title=el(document.body.classList.contains('reading-page')?'h1':'h2',{'data-entry-title':''},post.title);
+      target.prose.replaceChildren(title);
       const body=el('div',{class:'blog-prose'});renderHtml(body,post.body_html);target.prose.append(body);
     }
+    if(document.body.classList.contains('reading-page'))document.title=`${post.title} — Youyou`;
     target.prose.querySelector('[data-native-edit]')?.remove();
     if(owner){const edit=button('Edit this entry',()=>openEditor(post),'blog-button blog-edit-action');edit.dataset.nativeEdit='';target.prose.prepend(edit);}
     if(post.status==='published')interactions(post,target.prose);
@@ -204,10 +219,48 @@
     try{
       const data=await checked(db.from('blog_posts').select('*').in('id',[...entryTargets.keys()]));
       data.forEach(p=>{posts.set(p.id,p);applyNative(p,entryTargets.get(p.id));});
+      if(data.length===1&&document.body.classList.contains('reading-page'))await updateReadingNavigation(data[0]);
       await refreshStats();
     }catch(e){toast('Live updates could not load. The saved portfolio entries are still available.');}
   }
-  const postLink=p=>p.legacy_path || `blog.html?post=${encodeURIComponent(p.id)}`;
+  const postLink=p=>p.legacy_path ? `${p.id}.html` : `blog.html?post=${encodeURIComponent(p.id)}`;
+  function wireEntrySelect(select){select.addEventListener('change',()=>{location.href=select.value;});}
+  async function updateReadingNavigation(post){
+    if(!db)return;
+    let peers;
+    try{peers=await checked(db.from('blog_posts').select('id,title,section,legacy_path,created_at').eq('section',post.section).eq('status','published').order('created_at',{ascending:true}).order('id',{ascending:true}));}
+    catch{peers=[post];}
+    let nav=document.querySelector('[data-reader-nav]');
+    if(!nav){nav=el('nav',{class:'reading-nav','aria-label':'Article navigation','data-reader-nav':''});document.querySelector('main').prepend(nav);}
+    nav.hidden=false;nav.replaceChildren();
+    nav.append(el('a',{class:'reading-back',href:collectionPages[post.section]||'blog.html'},collectionBack[post.section]||'All notes'));
+    const field=el('label',{class:'reading-chooser'}),select=el('select',{class:'reading-select','data-entry-select':'','aria-label':'Choose an entry'});
+    field.append(el('span',{class:'sr-only'},'Choose an entry'),select);
+    const index=peers.findIndex(p=>p.id===post.id);
+    if(index<0)peers.unshift({id:post.id,title:`Draft: ${post.title}`,section:post.section,legacy_path:post.legacy_path});
+    for(const p of peers){
+      const week=/(?:journal|reflections)-week-(\d+)$/.exec(p.id);
+      const option=el('option',{value:postLink(p)},`${week?`Week ${week[1].padStart(2,'0')} — `:''}${p.title}`);
+      option.selected=p.id===post.id;select.append(option);
+    }
+    wireEntrySelect(select);nav.append(field);
+    const steps=el('div',{class:'reading-steps'});
+    const neighbours=index<0?[]:[['Previous',index-1],['Next',index+1]].filter(([,i])=>peers[i]);
+    neighbours.forEach(([label,i])=>steps.append(el('a',{class:'reading-step',href:postLink(peers[i])},label)));
+    nav.append(steps);
+    let footer=document.querySelector('[data-reading-footer]');
+    if(!footer){footer=el('nav',{class:'reading-footer','aria-label':'Continue reading','data-reading-footer':''});document.querySelector('main').append(footer);}
+    footer.replaceChildren();
+    for(const [label,i] of neighbours){const a=el('a',{class:'reading-neighbour',href:postLink(peers[i])});a.append(el('span',{},`${label} entry`),el('strong',{},peers[i].title));footer.append(a);}
+  }
+  async function refreshCollectionCards(){
+    if(!db)return;
+    const cards=[...document.querySelectorAll('[data-static-post]')];if(!cards.length)return;
+    try{
+      const data=await checked(db.from('blog_posts').select('id,title,excerpt,legacy_path').in('id',cards.map(c=>c.dataset.staticPost)));
+      for(const post of data){const card=cards.find(c=>c.dataset.staticPost===post.id);card.querySelector('[data-card-title]').textContent=post.title;if(post.excerpt)card.querySelector('[data-card-excerpt]').textContent=post.excerpt;}
+    }catch{ /* The static collection remains readable when the service is unavailable. */ }
+  }
   function feedItem(p,withInteractions=false) {
     const article=el('article',{class:'blog-feed-item'}),meta=el('div',{class:'blog-post-meta'});
     meta.append(el('span',{},labels[p.section]||'Notes'));
@@ -238,13 +291,14 @@
     try{
       const p=await checked(db.from('blog_posts').select('*').eq('id',id).maybeSingle());
       if(!p)throw new Error('This note is unavailable or has returned to drafts.');posts.set(p.id,p);
-      if(p.legacy_path){location.replace(p.legacy_path);return;}
-      root.replaceChildren(el('a',{class:'text-link',href:'blog.html'},'All notes'));
+      if(p.legacy_path){location.replace(postLink(p));return;}
+      root.replaceChildren();
       root.append(el('p',{class:'blog-small'},`${labels[p.section]} · ${when(p.published_at||p.created_at)}${p.status==='draft'?' · Draft':''}`),el('h1',{},p.title));
       if(owner)root.append(button('Edit post',()=>openEditor(p),'blog-button blog-edit-action'));
       const body=el('div',{class:'blog-prose'});renderHtml(body,p.body_html);root.append(body);
       if(p.status==='published'){interactions(p,root);await refreshStats([p.id]);}
       document.title=`${p.title} — Youyou`;
+      await updateReadingNavigation(p);
     }catch(e){root.replaceChildren(el('h1',{},'A missing page'),el('p',{class:'blog-empty'},problem(e)),el('a',{class:'text-link',href:'blog.html'},'Back to all notes'));}
   }
   async function openManager() {
@@ -259,7 +313,7 @@
         posts.set(p.id,p);const row=el('div',{class:'blog-manage-row'}),name=el('div');
         name.append(el('strong',{},p.title),el('small',{},`${labels[p.section]} · ${p.status==='draft'?'Draft':'Published'} · ${when(p.updated_at)}`));
         const actions=el('div',{class:'blog-manage-actions'});actions.append(button('Edit',()=>{d.close();openEditor(p);},'blog-button'));
-        if(!p.legacy_path)actions.append(el('a',{href:postLink(p),class:'blog-link-button'},'View'));
+        actions.append(el('a',{href:postLink(p),class:'blog-link-button'},'View'));
         row.append(name,actions);main.append(row);
       }
     }catch(e){message(status,problem(e),true);}
@@ -275,10 +329,10 @@
     let body=post.body_html||'';
     if(existing?.body_html===null&&entryTargets.has(post.id)){
       const box=document.createElement('div');box.innerHTML=entryTargets.get(post.id).original;
-      box.querySelector('h2')?.remove();body=box.innerHTML;
+      box.querySelector('h1,h2')?.remove();box.querySelector('.reading-kicker')?.remove();body=box.innerHTML;
     } else if(existing?.body_html===null&&existing.legacy_path) {
       // An entry opened from the manager needs its original page before editing.
-      const link=new URL(existing.legacy_path,location.href);link.searchParams.set('edit',existing.id);location.href=link.href;return;
+      const link=new URL(postLink(existing),location.href);link.searchParams.set('edit',existing.id);location.href=link.href;return;
     }
     const d=dialog(existing?'Edit your entry':'A new page in your world','blog-composer');
     const main=el('div',{class:'blog-composer-main'}),meta=el('div',{class:'blog-composer-meta'});
@@ -375,6 +429,7 @@
 
   async function reloadContent(){
     await loadNative();
+    await refreshCollectionCards();
     const feed=document.querySelector('[data-blog-feed]');if(feed)await loadFeed(feed,feed.dataset.collection||'all');
     const single=document.querySelector('[data-blog-single]');if(single){const id=new URLSearchParams(location.search).get('post');if(id)await loadSingle(id,single);}
     const home=document.querySelector('[data-blog-home]');if(home&&db){
@@ -382,16 +437,17 @@
     }
   }
   nativeEntries();
+  document.querySelectorAll('[data-entry-select]').forEach(wireEntrySelect);
   document.querySelectorAll('[data-blog-filter]').forEach(b=>b.addEventListener('click',()=>{
     const feed=document.querySelector('[data-blog-feed]');feed.dataset.collection=b.dataset.blogFilter;
     document.querySelectorAll('[data-blog-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));loadFeed(feed,b.dataset.blogFilter);
   }));
   const single=document.querySelector('[data-blog-single]'),isSingle=!!new URLSearchParams(location.search).get('post');
-  if(single){single.hidden=!isSingle;document.querySelector('[data-blog-feed]').hidden=isSingle;document.querySelector('[data-blog-heading]').hidden=isSingle;}
+  if(single){single.hidden=!isSingle;document.querySelector('[data-blog-feed]').hidden=isSingle;document.querySelector('[data-blog-heading]').hidden=isSingle;document.body.classList.toggle('reading-page',isSingle);}
   if(preview){
     owner=true;showOwnerTools();document.body.prepend(el('p',{class:'blog-preview-note'},'Local editor preview — nothing you publish here is sent to the live website.'));
     for(const [id,target] of entryTargets){
-      const p={id,title:target.prose.querySelector('h2')?.textContent||'Portfolio entry',section:page,body_html:null,status:'published'};
+      const p={id,title:target.prose.querySelector('h1,h2')?.textContent||'Portfolio entry',section:page,body_html:null,status:'published'};
       posts.set(id,p);applyNative(p,target);
     }
     await reloadContent();return;

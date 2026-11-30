@@ -5,6 +5,8 @@ from html import unescape
 from html.parser import HTMLParser
 
 ROOT = Path(__file__).resolve().parents[1]
+if (ROOT / "content/legacy-entries.json").exists():
+    raise SystemExit("Blog is already integrated. Use scripts/build-reading-pages.py for the current reading layout.")
 SCRIPTS = '''<script defer src="vendor/dompurify-3.5.0.min.js"></script>
 <script defer src="vendor/supabase-2.119.2.js"></script>
 <script defer src="blog-config.js"></script>
