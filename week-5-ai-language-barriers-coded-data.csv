@@ -1,0 +1,16 @@
+Source type,Inclusion status,AI tool code label,AI use code label,Study language difficulty explicitly mentioned,AI contribution,Sentiment
+Reddit,Included,ChatGPT,Vocabulary or academic concepts,Yes,Partly helpful or mixed,Neutral or unclear
+Reddit,Included,Other or unspecified generative AI,Translation or bilingual explanation,Yes,Not evaluated or not mentioned,Neutral or unclear
+Reddit,Included,Other or unspecified generative AI,Translation or bilingual explanation,Yes,Not evaluated or not mentioned,Neutral or unclear
+Reddit,Included,ChatGPT,Translation or bilingual explanation,Yes,Helpful,Positive
+Reddit,Included,Other or unspecified generative AI,Writing or grammar,Yes,Partly helpful or mixed,Mixed
+Reddit,Included,Non-generative translation tool,Translation or bilingual explanation,Yes,Not evaluated or not mentioned,Neutral or unclear
+Reddit,Excluded,Not mentioned,Not mentioned,Yes,Not evaluated or not mentioned,Neutral or unclear
+Reddit,Excluded,Not mentioned,Not mentioned,No,Not evaluated or not mentioned,Neutral or unclear
+Reddit,Excluded,Not mentioned,Not mentioned,No,Not evaluated or not mentioned,Neutral or unclear
+Reddit,Excluded,ChatGPT,Study or academic support,No,Not evaluated or not mentioned,Neutral or unclear
+Xiaohongshu,Included,Gemini,Speaking or listening,Yes,Helpful,Positive
+YouGov UK article,Excluded,Other or unspecified generative AI,Other,No,Not evaluated or not mentioned,Positive
+YouGov UK article,Excluded,Other or unspecified generative AI,Writing or grammar,No,Not evaluated or not mentioned,Positive
+YouGov UK article,Excluded,Other or unspecified generative AI,Unclear,No,Not evaluated or not mentioned,Negative
+YouGov UK article,Excluded,Other or unspecified generative AI,Unclear,No,Not evaluated or not mentioned,Negative
