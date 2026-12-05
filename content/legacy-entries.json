@@ -70,6 +70,16 @@
     "excerpt": "Workshop notes on revisiting Sumpter’s classification exercise, the optional follow-up and preparation for Assessment 1."
   },
   {
+    "id": "journal-week-8",
+    "section": "journal",
+    "anchor": "week-8",
+    "title": "Mapping Roger Stevens Through the Senses",
+    "meta": "<div class=\"entry-meta\"><span>WEEK 08</span><span>DIGITAL ECOLOGIES</span></div>",
+    "body": "<p class=\"reading-subtitle\"><em>Field Notes from a 20-minute Sensory Walk</em></p>\n<h2>Walking, Describing and Drawing</h2>\n<p>When we stepped out of our classroom on the eighth floor, I closed my eyes. One classmate held my hand and guided me slowly along the corridor. As we walked, I said aloud what I could hear, smell and feel. Another group member sketched what I described as we went. Around five minutes into the walk, I heard a door opening and closing. That sound became one of the symbols on our map.</p>\n<h2>Turning the Walk into a Map</h2>\n<p>The air felt a little cold outside the classroom and less cold as we went downstairs. The café felt warmer and I noticed the smell of coffee. By the end of the walk, we were outside and the air felt colder again. We used a pink line to connect the time markers. Yellow marked sounds such as echoes and footsteps, green showed temperature and texture, and blue marked observations such as coffee aroma and the fresher outdoor air.</p>\n<p>When our tutor looked at the map, she stopped at the door symbol and asked who might have opened the door and why.</p>\n<p>See <a class=\"text-link\" href=\"project-sensory-map.html\">our sensory map</a> and <a class=\"text-link\" href=\"reflections-week-8.html\">my reflection on the door at minute five</a>.</p>",
+    "note": "<aside class=\"entry-note\"><span>METHOD NOTE</span><p>Record sensations as they happen and keep track of who made each observation.</p></aside>",
+    "excerpt": "Our group walked through Roger Stevens with one person sensing, one guiding and one sketching the observations in real time."
+  },
+  {
     "id": "reflections-week-1",
     "section": "reflections",
     "anchor": "week-1",
@@ -140,6 +150,16 @@
     "excerpt": "My YouTube feed and the Week 7 workshop raise a question about what a platform can infer from the things I pay attention to."
   },
   {
+    "id": "reflections-week-8",
+    "section": "reflections",
+    "anchor": "week-8",
+    "title": "Who Opened the Door?",
+    "meta": "<div class=\"entry-meta\"><span>WEEK 08</span><span>DIGITAL ECOLOGIES</span></div>",
+    "body": "<p class=\"reading-subtitle\"><em>The “God’s-Eye View” and the Limits of Sensory Mapping</em></p>\n<h2>The Sound at Five Minutes</h2>\n<p>The question I remember most from this workshop was about a sound I had almost stopped thinking about. We had drawn a door at the five-minute mark. I thought the symbol was clear because it showed what I had heard. Then my tutor asked who opened the door and why. It could have been a student arriving for class or someone leaving the room. I could imagine several explanations, but I could not tell which one was right from the sound alone.</p>\n<figure class=\"embedded-board\"><a href=\"week-8-sensory-map.webp\"><img src=\"week-8-sensory-map.webp\" alt=\"A 20-minute sensory map with a pink timeline and coloured layers for sound, touch and smell. A door marks the sound heard at five minutes.\" width=\"1536\" height=\"1024\" loading=\"lazy\"></a><figcaption>Figure 1. Our group’s 20-minute sensory map of Roger Stevens. The pink line connects the time markers. The door symbol marks the sound we heard around minute five.</figcaption></figure>\n<h2>Where I Was Listening From</h2>\n<p>Thinking back to how we made the map, I can see why my tutor’s question mattered. I had my eyes closed in the corridor while one classmate guided me. I said what I could hear from where I was walking, and another classmate drew what I described. On the finished map, the door symbol looks clear and definite. What went onto the page had passed through what I noticed, what I said and what my classmate could draw from that description.</p>\n<p>I understood a “God’s-eye view” as the impression that we can stand outside a situation and see everything clearly. Our map gave us an overview of twenty minutes on one page, which made the walk easier to follow. It also made our experience look more complete than it was. This is how I connect the workshop to Haraway’s (1988) idea of situated knowledge. Where we were, when we passed by and what we paid attention to shaped what went onto the map. Someone on the other side of the door might have noticed something different.</p>\n<h2>What Made the Sound?</h2>\n<p>Schafer’s (1994) idea of a soundscape helped me think about the sound in relation to its surroundings. A person might have moved the door, while the door itself and the space around it would have shaped what reached us. The exercise helped me notice an event I might otherwise have walked past. It also showed me how easily I could give a sound a label and stop asking questions about it. If I did the walk again, I would mark what I heard separately from what I thought might have happened. I would also compare notes with someone who heard the same sound from a different spot.</p>\n<p><a class=\"text-link\" href=\"journal-week-8.html\">Read the notes from the walk</a>.</p>\n<h2>References</h2>\n<p>Haraway, D. 1988. Situated knowledges: The science question in feminism and the privilege of partial perspective. <em>Feminist Studies</em>. 14(3), pp.575–599.</p>\n<p>Schafer, R.M. 1994. Introduction. In: <em>The Soundscape: Our Sonic Environment and the Tuning of the World</em>. Rochester, VT: Destiny Books.</p>",
+    "note": "<aside class=\"entry-note\"><span>TAKE FORWARD</span><p>Ask who or what made the sound, and what evidence could help answer that.</p></aside>",
+    "excerpt": "A door sound in our sensory map made me ask what we could learn from listening and what stayed outside our record."
+  },
+  {
     "id": "project-portfolio",
     "section": "projects",
     "anchor": "project-portfolio",
@@ -148,5 +168,15 @@
     "body": "<div class=\"project-topline\"><span>01 · DIGITAL MEDIA</span><span>IN PROGRESS</span></div><p class=\"project-summary\">A personal portfolio built with HTML and CSS and published with GitHub Pages. It began with a website workshop and is becoming a space to bring together my learning, reflections and creative work.</p><div class=\"project-details\"><div><span>TOOLS</span><p>Visual Studio Code · HTML · CSS · GitHub Pages</p></div><div><span>DEVELOPING</span><p>Structure, visual identity and a more personal way to navigate my work.</p></div></div><a class=\"text-link\" href=\"journal.html#week-2\">Read about the first workshop <span aria-hidden=\"true\">↗</span></a>",
     "note": "",
     "excerpt": "A personal portfolio built with HTML and CSS and published with GitHub Pages. It began with a website workshop and is becoming a space to bring together my learning, reflections and creative work."
+  },
+  {
+    "id": "project-sensory-map",
+    "section": "projects",
+    "anchor": "project-sensory-map",
+    "title": "A 20-minute Sensory Journey",
+    "meta": "<div class=\"entry-meta\"><span>PROJECT 02</span><span>SENSORY MAPPING</span></div>",
+    "body": "<p class=\"reading-subtitle\"><em>An Embodied Map of Roger Stevens</em></p>\n<p>Our group made this map during the Week 8 Digital Ecologies workshop. One classmate guided me along the corridor while my eyes were closed. I described my sensations aloud and another classmate sketched them in real time. The map uses time markers and layers for sound, touch and smell to share how the walk felt to us.</p>\n<figure class=\"embedded-board\"><a href=\"week-8-sensory-map.webp\"><img src=\"week-8-sensory-map.webp\" alt=\"A 20-minute sensory map with a pink timeline and coloured layers for sound, touch and smell. A door marks the sound heard at five minutes.\" width=\"1536\" height=\"1024\" loading=\"lazy\"></a><figcaption>Figure 1. Our group’s 20-minute sensory map of Roger Stevens. The pink line connects the time markers. The door symbol marks the sound we heard around minute five.</figcaption></figure>\n<p>The door symbol at minute five prompted a question from our tutor about who opened it and why. Read <a class=\"text-link\" href=\"reflections-week-8.html\">my reflection on that moment</a> or <a class=\"text-link\" href=\"journal-week-8.html\">the workshop notes</a>.</p>",
+    "note": "",
+    "excerpt": "Our group’s sensory map of a twenty-minute walk in and around Roger Stevens, drawn from observations made along the way."
   }
 ]
