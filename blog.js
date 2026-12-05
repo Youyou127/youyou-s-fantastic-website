@@ -231,6 +231,19 @@
     try{peers=await checked(db.from('blog_posts').select('id,title,section,legacy_path,created_at').eq('section',post.section).eq('status','published').order('created_at',{ascending:true}).order('id',{ascending:true}));}
     catch{peers=[post];}
     let nav=document.querySelector('[data-reader-nav]');
+    const staticOptions=[...nav?.querySelectorAll('[data-entry-select] option')||[]];
+    if(staticOptions.length){
+      const liveByPath=new Map(peers.map(peer=>[postLink(peer),peer]));
+      const staticPeers=staticOptions
+        .filter(option=>option.value.endsWith('.html'))
+        .map(option=>liveByPath.get(option.value)||{
+          id:option.value.slice(0,-5),
+          title:option.textContent.replace(/^Week \d+ — /,''),
+          legacy_path:option.value
+        });
+      const staticIds=new Set(staticPeers.map(peer=>peer.id));
+      peers=[...staticPeers,...peers.filter(peer=>!staticIds.has(peer.id))];
+    }
     if(!nav){nav=el('nav',{class:'reading-nav','aria-label':'Article navigation','data-reader-nav':''});document.querySelector('main').prepend(nav);}
     nav.hidden=false;nav.replaceChildren();
     nav.append(el('a',{class:'reading-back',href:collectionPages[post.section]||'blog.html'},collectionBack[post.section]||'All notes'));

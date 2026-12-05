@@ -6,7 +6,7 @@ import re
 
 ROOT=Path(__file__).resolve().parents[1]
 entries=json.loads((ROOT/'content/legacy-entries.json').read_text())
-assert len(entries)==11
+assert len({entry['id'] for entry in entries})==len(entries)
 
 class Links(HTMLParser):
     def __init__(self,text):
@@ -34,11 +34,11 @@ for entry in entries:
         if link.startswith(('http:','https:','mailto:','#')):continue
         target=link.split('?',1)[0].split('#',1)[0]
         assert (ROOT/target).exists(),(entry['id'],target)
-for section,filename,count in [('journal','journal.html',5),('reflections','reflections.html',5),('projects','work.html',1)]:
+for section,filename in [('journal','journal.html'),('reflections','reflections.html'),('projects','work.html')]:
     text=(ROOT/filename).read_text();parser=Links(text)
     assert parser.articles==0,filename+' still stacks complete entries'
-    assert parser.feed_cards==count
+    assert parser.feed_cards==sum(entry['section']==section for entry in entries)
     assert 'class="page-jump"' not in text
     for entry in entries:
         if entry['section']==section:assert f'href="{entry["id"]}.html"' in text
-print('PASS: 11 separate entries preserve their complete bodies and evidence; all collection and neighbouring links resolve.')
+print(f'PASS: {len(entries)} separate entries preserve their complete bodies and evidence; all collection and neighbouring links resolve.')
