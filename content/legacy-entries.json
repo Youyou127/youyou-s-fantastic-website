@@ -90,6 +90,16 @@
     "excerpt": "We used a plant, our bodies and a simple circuit to see how an electrical response could change what we noticed."
   },
   {
+    "id": "journal-week-10",
+    "section": "journal",
+    "anchor": "week-10",
+    "title": "From Playing a Story to Making One",
+    "meta": "<div class=\"entry-meta\"><span>WEEK 10</span><span>INTERACTIVE NARRATIVES</span></div>",
+    "body": "<p class=\"reading-subtitle\"><em>Interactive Storytelling in Twine</em></p>\n<h2>Task 1: Playing Space Frog!</h2>\n<p>Our tutor asked what we thought after playing <a href=\"https://npckc.itch.io/space-frog\"><em>SPACE FROG!</em></a>. I said it felt more like a fable for younger readers to me. The story was easy to follow, and I could see how an early choice mattered later. On one route, packing the empty bottle gives the frog another way to interact with the sheep. He returns with a smaller star than he had hoped for, but he still has a story to tell. I wanted to try writing choices that would take me longer to think through.</p>\n<h2>Task 2: Designing a Story from the Room’s Perspective</h2>\n<p>Our tutor asked us to download Twine and demonstrated how to make passages and link them. In our group, we began writing a story inspired by the Room of Requirement in <em>Harry Potter</em>. The player would be the room itself. We imagined a robber asking for money and a girl who wanted a cat she was not allowed to keep. Our tutor asked whether the player was the room or the visitor. I confirmed that the player was the room and could decide how to respond.</p>\n<p>See <a class=\"text-link\" href=\"project-wishing-room.html\">the expanded prototype and story map</a> or <a class=\"text-link\" href=\"reflections-week-10.html\">my reflection on who gets to grant the wish</a>.</p>",
+    "note": "<aside class=\"entry-note\"><span>METHOD NOTE</span><p>Decide what the player knows before writing the choices.</p></aside>",
+    "excerpt": "We played SPACE FROG! before planning our own interactive story, in which the player acts as a room that can answer wishes."
+  },
+  {
     "id": "reflections-week-1",
     "section": "reflections",
     "anchor": "week-1",
@@ -180,6 +190,16 @@
     "excerpt": "A light in our plant-switching experiment made me think about the difference between what a device detects and what I infer."
   },
   {
+    "id": "reflections-week-10",
+    "section": "reflections",
+    "anchor": "week-10",
+    "title": "Who Gets to Grant the Wish?",
+    "meta": "<div class=\"entry-meta\"><span>WEEK 10</span><span>INTERACTIVE NARRATIVES</span></div>",
+    "body": "<p class=\"reading-subtitle\"><em>Player Perspective, Choice and Consequence</em></p>\n<p>My tutor’s question made me think more carefully about what it meant to play as the room. I liked the idea that a room could stay in one place and still witness many different lives. A visitor would only be there for a short time, but the room’s response could affect what happened after they left.</p>\n<h2>What Does the Room Know?</h2>\n<p>We imagined that the room could give a robber a prison when he asked for money. The reversal made me wonder how the room would know enough to make that decision. If the story had already identified him as a robber, locking the door might feel obvious. If the player only heard him ask for money, the same response could feel unfair. What the writer tells the player before the choice can change how the player judges the person making the wish.</p>\n<h2>What Does the Choice Change?</h2>\n<p>This is how I understand Jordan’s (2019, p. 78) distinction between <em>practice</em> and <em>praxis</em> in our workshop. Making links between passages is part of learning Twine. Thinking through what the player knows, what they can do and how the story responds helped me see why those links matter. In the expanded prototype, the room can ask why the visitor needs money before deciding. One outcome is that he returns the following evening with a coin left over from his fare. Delaying that piece of information gives the player a chance to reconsider their first impression.</p>\n<p><a class=\"text-link\" href=\"project-wishing-room.html\">Explore the expanded Twine prototype</a>.</p>\n<h2>Reference</h2>\n<p>Jordan, S. 2019. <em>Postdigital Storytelling</em>. 1st ed. Routledge.</p>",
+    "note": "<aside class=\"entry-note\"><span>TAKE FORWARD</span><p>Give players a reason to reconsider what they thought they knew.</p></aside>",
+    "excerpt": "Playing as the room raised questions about what the player knows when deciding whether and how to grant a wish."
+  },
+  {
     "id": "project-portfolio",
     "section": "projects",
     "anchor": "project-portfolio",
@@ -198,5 +218,15 @@
     "body": "<p class=\"reading-subtitle\"><em>An Embodied Map of Roger Stevens</em></p>\n<p>Our group made this map during the Week 8 Digital Ecologies workshop. One classmate guided me along the corridor while my eyes were closed. I described my sensations aloud and another classmate sketched them in real time. The map uses time markers and layers for sound, touch and smell to share how the walk felt to us.</p>\n<figure class=\"embedded-board\"><a href=\"week-8-sensory-map.webp\"><img src=\"week-8-sensory-map.webp\" alt=\"A 20-minute sensory map with a pink timeline and coloured layers for sound, touch and smell. A door marks the sound heard at five minutes.\" width=\"1536\" height=\"1024\" loading=\"lazy\"></a><figcaption>Figure 1. Our group’s 20-minute sensory map of Roger Stevens. The pink line connects the time markers. The door symbol marks the sound we heard around minute five.</figcaption></figure>\n<p>The door symbol at minute five prompted a question from our tutor about who opened it and why. Read <a class=\"text-link\" href=\"reflections-week-8.html\">my reflection on that moment</a> or <a class=\"text-link\" href=\"journal-week-8.html\">the workshop notes</a>.</p>",
     "note": "",
     "excerpt": "Our group’s sensory map of a twenty-minute walk in and around Roger Stevens, drawn from observations made along the way."
+  },
+  {
+    "id": "project-wishing-room",
+    "section": "projects",
+    "anchor": "project-wishing-room",
+    "title": "The Wishing Room",
+    "meta": "<div class=\"entry-meta\"><span>PROJECT 03</span><span>INTERACTIVE FICTION</span></div>",
+    "body": "<p class=\"reading-subtitle\"><em>A Twine Story About Who Gets to Answer a Wish</em></p>\n<p>This prototype was expanded after the workshop from our group’s idea. You play a room that can answer wishes. A visitor asks for money and a girl wants a cat. You can decide immediately or ask a question first.</p>\n<p><a class=\"text-link\" href=\"Week10_The_Wishing_Room_Expanded.html\">Play The Wishing Room</a></p>\n<figure class=\"embedded-board\"><a href=\"Week10_Twine_Expanded_Map.jpg\"><img src=\"Week10_Twine_Expanded_Map.jpg\" width=\"1320\" height=\"810\" loading=\"lazy\" alt=\"Twine map with ten passages, branching from the starting room through two visitors’ wishes and their possible outcomes.\"></a><figcaption>Figure 1. The Twine story map for <em>The Wishing Room</em>. Five passages offer at least two choices.</figcaption></figure>\n<p>The opening photograph is by <a href=\"https://unsplash.com/photos/dark-and-mysterious-doorway-leads-to-light-iVXkudM6jQ4\">Eric Prouzet on Unsplash</a>.</p>\n<p>Read <a class=\"text-link\" href=\"journal-week-10.html\">the Week 10 workshop notes</a> or <a class=\"text-link\" href=\"reflections-week-10.html\">the reflection on player choices</a>.</p>",
+    "note": "",
+    "excerpt": "An interactive story in which a room listens to visitors and decides how to answer their wishes."
   }
 ]
