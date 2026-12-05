@@ -6,7 +6,7 @@ The original tarot design and Week 1–5 entries remain in the static HTML. A sh
 
 ## Writing from the website
 
-1. Choose **Owner sign in** in the header. Enter the author email and follow the secure link in the email, on the same device.
+1. Choose **Owner sign in** in the header. Enter the author email and website password. Choose **Set or reset password** to set a password through a link sent to the author email. An email sign-in link is also available for existing accounts.
 2. The **Your writing desk** bar offers **New post** and **Posts & drafts** on every page.
 3. Choose a collection, write and format the post, and use **Add image** for JPG, PNG, WebP or GIF files up to 6 MB. Add an image description for accessibility.
 4. **Save draft** stores a new post privately in Supabase. **Publish post** makes it visible on Notes and in its selected collection. Published new posts can return to drafts from the editor. Existing static portfolio entries use **Update post**, since their original text is already public in the HTML.
@@ -25,7 +25,7 @@ Unsubmitted writing is recovered on the same device. The editor labels these cop
 - Draft images are private. Published media is served using one-hour signed URLs, so an already-issued URL can remain readable for up to one hour after a post returns to drafts.
 - Do not reuse the initial migration on an already-initialised database: use a new, reviewed migration for schema changes. The seed inserts are safe to repeat.
 
-Supabase Auth Site URL points to the live `blog.html`. The redirect allowlist includes the exact live `blog.html?desk=1` and the development URL `http://127.0.0.1:8771/blog.html?desk=1`. Email magic links currently use the project email service for the author; configure custom SMTP before offering email accounts to other users. Anonymous visitors do not need auth emails.
+Supabase Auth Site URL points to the live `blog.html`. The redirect allowlist includes the exact live `blog.html?desk=1` and the development URL `http://127.0.0.1:8771/blog.html?desk=1`. Password reset and email sign-in links use the project email service for the author; configure custom SMTP before offering email accounts to other users. Anonymous visitors do not need auth emails.
 
 ## Local preview and verification
 

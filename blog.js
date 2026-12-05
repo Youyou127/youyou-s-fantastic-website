@@ -101,24 +101,71 @@
     ownerBar.hidden=!owner;accountButton.textContent=owner?'Sign out':'Owner sign in';
     document.querySelectorAll('[data-owner-only]').forEach(n=>n.hidden=!owner);
   }
+  function authRedirect() {
+    const redirect=new URL('blog.html',location.href);redirect.searchParams.set('desk','1');
+    return redirect.href;
+  }
+  function openPasswordRecovery() {
+    if(document.querySelector('.blog-recovery-dialog'))return;
+    const d=dialog('Set your website password','blog-recovery-dialog');
+    const form=el('form'),field=el('label',{class:'blog-field'},'New password');
+    const password=el('input',{class:'blog-input',type:'password',required:true,minlength:12,autocomplete:'new-password'});
+    const status=el('p',{class:'blog-status',role:'status'}),submit=el('button',{type:'submit',class:'blog-button primary'},'Save password');
+    field.append(password);form.append(field,submit,status);
+    d.append(el('p',{},'Choose a new password of at least 12 characters for this website.'),form);
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();submit.disabled=true;
+      try{
+        await checked(db.auth.updateUser({password:password.value}));
+        form.reset();d.close();toast('Your website password is saved.');
+      }catch(e){message(status,problem(e),true);}finally{submit.disabled=false;}
+    });
+    d.showModal();
+  }
   async function openLogin() {
     if(owner){
       try{await checked(db.auth.signOut());user=null;owner=false;showOwnerTools();toast('You have signed out.');location.reload();}catch(e){toast(problem(e));}return;
     }
     const d=dialog('Back to your writing desk','blog-auth-dialog');
-    const intro=el('p',{},'Sign in with your author email. We’ll send a secure link to open your editing tools.');
-    const form=el('form'),field=el('label',{class:'blog-field'},'Email address'),email=el('input',{class:'blog-input',type:'email',required:true,autocomplete:'email',placeholder:'you@example.com'});
-    field.append(email);const status=el('p',{class:'blog-status',role:'status'}),submit=el('button',{type:'submit',class:'blog-button primary'},'Email me a sign-in link');
-    form.append(field,submit,status);d.append(intro,form);
-    form.addEventListener('submit',async event=>{
-      event.preventDefault();if(!configured||!db){message(status,'Publishing is being connected. Your existing portfolio is available to read.',true);return;}
-      submit.disabled=true;
-      try{
-        const redirect=new URL('blog.html',location.href);redirect.searchParams.set('desk','1');
-        await checked(db.auth.signInWithOtp({email:email.value.trim(),options:{emailRedirectTo:redirect.href,shouldCreateUser:true}}));
-        message(status,'Check your email and open the sign-in link on this device. You can close this window.');
-      }catch(e){message(status,problem(e),true);}finally{submit.disabled=false;}
-    });d.showModal();
+    const intro=el('p',{},'Sign in with your author email and website password.');
+    const form=el('form'),emailField=el('label',{class:'blog-field'},'Email address');
+    const email=el('input',{class:'blog-input',type:'email',required:true,autocomplete:'username',placeholder:'you@example.com'});
+    const passwordField=el('label',{class:'blog-field'},'Password');
+    const password=el('input',{class:'blog-input',type:'password',required:true,autocomplete:'current-password'});
+    const status=el('p',{class:'blog-status',role:'status'}),submit=el('button',{type:'submit',class:'blog-button primary'},'Sign in');
+    const reset=button('Set or reset password',()=>sendEmail('reset'),'blog-link-button');
+    const magic=button('Email me a sign-in link',()=>sendEmail('magic'),'blog-link-button');
+    emailField.append(email);passwordField.append(password);
+    form.append(emailField,passwordField,submit,reset,magic,status);d.append(intro,form);
+    async function runAuth(action){
+      if(!db){message(status,'Publishing is being connected. Your existing portfolio is available to read.',true);return;}
+      submit.disabled=reset.disabled=magic.disabled=true;
+      message(status,'');
+      try{await action();}catch(e){message(status,problem(e),true);}
+      finally{submit.disabled=reset.disabled=magic.disabled=false;}
+    }
+    function sendEmail(mode){
+      if(!email.reportValidity())return;
+      return runAuth(async()=>{
+        const address=email.value.trim();
+        if(mode==='reset'){
+          await checked(db.auth.resetPasswordForEmail(address,{redirectTo:authRedirect()}));
+          message(status,'If this address is registered, check your inbox for a password setup link.');
+        }else{
+          await checked(db.auth.signInWithOtp({email:address,options:{emailRedirectTo:authRedirect(),shouldCreateUser:false}}));
+          message(status,'Check your inbox for the sign-in link.');
+        }
+      });
+    }
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      runAuth(async()=>{
+        await checked(db.auth.signInWithPassword({email:email.value.trim(),password:password.value}));
+        form.reset();
+        if(!await checked(db.rpc('is_blog_owner')))message(status,'Publishing is reserved for the author account.',true);
+      });
+    });
+    d.showModal();
   }
   async function ensureVisitor() {
     if(!db)throw new Error('Comments are being connected. Please come back soon.');
@@ -487,6 +534,7 @@
   }
   db.auth.onAuthStateChange((event,session)=>{
     if(event==='INITIAL_SESSION')return;
+    if(event==='PASSWORD_RECOVERY'&&session?.user&&!session.user.is_anonymous)setTimeout(openPasswordRecovery,0);
     if(session?.user?.is_anonymous&&!owner){user=session.user;refreshStats();return;}
     clearTimeout(authRefresh);authRefresh=setTimeout(()=>refreshAuth(session),0);
   });
