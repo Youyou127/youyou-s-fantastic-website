@@ -90,7 +90,7 @@
   const ownerBar=el('aside',{class:'blog-owner-bar','aria-label':'Author tools',hidden:true});
   ownerBar.append(el('strong',{},'Your writing desk'));
   const tools=el('div',{class:'blog-owner-actions'});
-  tools.append(button('New post',()=>openEditor(), 'blog-button primary'),button('Posts & drafts',openManager,'blog-link-button'));
+  tools.append(button('New post',()=>openEditor(), 'blog-button primary'),button('Posts & drafts',openManager,'blog-link-button'),button('Change password',()=>{if(db&&user&&!user.is_anonymous)openPasswordRecovery();else toast('Sign in to set your website password.');},'blog-link-button'));
   ownerBar.append(tools);document.body.prepend(ownerBar);
   const sizeObserver=new ResizeObserver(()=>{
     document.documentElement.style.setProperty('--author-bar-size',`${ownerBar.hidden?0:ownerBar.getBoundingClientRect().height}px`);
@@ -108,6 +108,7 @@
   function openPasswordRecovery() {
     if(document.querySelector('.blog-recovery-dialog'))return;
     const d=dialog('Set your website password','blog-recovery-dialog');
+    if(user?.email)d.append(el('p',{class:'blog-small'},`Account: ${user.email}`));
     const form=el('form'),field=el('label',{class:'blog-field'},'New password');
     const password=el('input',{class:'blog-input',type:'password',required:true,minlength:6,autocomplete:'new-password'});
     const status=el('p',{class:'blog-status',role:'status'}),submit=el('button',{type:'submit',class:'blog-button primary'},'Save password');

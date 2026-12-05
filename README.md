@@ -46,3 +46,5 @@ The site header and article chooser remain available while reading. The chooser 
 `content/legacy-entries.json` preserves the original fallback article bodies and evidence. Run `python3 scripts/build-reading-pages.py` to rebuild the 11 static reading pages and three collection indexes. Live author edits continue to override the fallback through Supabase. The old `scripts/integrate-blog.py` is the initial scaffold only and will refuse to overwrite an established reading layout.
 
 `python3 tests/reading_pages.py` checks complete article preservation, one full entry per page, and the collection/previous/next routes.
+
+Authors who are already signed in can choose **Change password** in **Your writing desk** to set a website password without requesting another email. The dialog shows the signed-in account; passwords are submitted directly to Supabase Auth and never committed to the repository.
