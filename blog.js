@@ -109,10 +109,10 @@
     if(document.querySelector('.blog-recovery-dialog'))return;
     const d=dialog('Set your website password','blog-recovery-dialog');
     const form=el('form'),field=el('label',{class:'blog-field'},'New password');
-    const password=el('input',{class:'blog-input',type:'password',required:true,minlength:12,autocomplete:'new-password'});
+    const password=el('input',{class:'blog-input',type:'password',required:true,minlength:6,autocomplete:'new-password'});
     const status=el('p',{class:'blog-status',role:'status'}),submit=el('button',{type:'submit',class:'blog-button primary'},'Save password');
     field.append(password);form.append(field,submit,status);
-    d.append(el('p',{},'Choose a new password of at least 12 characters for this website.'),form);
+    d.append(el('p',{},'Choose a password of at least 6 characters for signing in to your writing desk.'),form);
     form.addEventListener('submit',async event=>{
       event.preventDefault();submit.disabled=true;
       try{
